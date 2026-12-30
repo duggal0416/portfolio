@@ -1,5 +1,6 @@
-// Fill these in before going live. Leave blank to hide.
+// SAMPLE VALUES. Replace with real details and set sample:false before going live.
 window.CONTACT = {
-  email: '',     // e.g. hello@brancharc.com
-  whatsapp: ''   // digits only, with country code
+  email: 'hello@example.com',   // your business email
+  whatsapp: '910000000000',     // digits only, with country code
+  sample: true
 };

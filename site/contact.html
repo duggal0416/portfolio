@@ -16,8 +16,9 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-const {email, whatsapp} = window.CONTACT, status = document.getElementById('status');
+const {email, whatsapp, sample} = window.CONTACT, status = document.getElementById('status');
 const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; a.className = 'btn ghost'; document.getElementById('direct').append(a, ' '); };
+if (sample) document.getElementById('direct').textContent = 'Sample contact details, not yet live: ';
 if (email) link('mailto:' + email, email);
 if (whatsapp) link('https://wa.me/' + whatsapp, 'WhatsApp us');
 document.getElementById('enquiry').addEventListener('submit', e => {
