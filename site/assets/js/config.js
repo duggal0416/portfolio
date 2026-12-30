@@ -1,6 +1,5 @@
-// SAMPLE VALUES. Replace with real details and set sample:false before going live.
+// Contact details shown on the site. Leave a value blank to hide it.
 window.CONTACT = {
-  email: 'hello@example.com',   // your business email
-  whatsapp: '910000000000',     // digits only, with country code
-  sample: true
+  email: 'bhavya@brancharc.com',
+  whatsapp: '918288066288'   // digits only, with country code
 };
