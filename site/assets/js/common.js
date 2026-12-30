@@ -1,6 +1,6 @@
 (() => {
   const here = location.pathname.split('/').pop() || 'index.html';
-  const pages = [['projects.html','Projects'],['gallery.html','Gallery'],['about.html','About'],['contact.html','Contact']];
+  const pages = [['projects.html','Projects'],['walkthrough.html','3D Walk'],['gallery.html','Gallery'],['about.html','About'],['contact.html','Contact']];
   document.body.insertAdjacentHTML('afterbegin',
     `<header><a class="brand" href="index.html">BranchArc</a><nav aria-label="Main">${pages.map(([h,n]) =>
       `<a href="${h}"${h===here?' aria-current="page"':''}>${n}</a>`).join('')}</nav></header>`);
