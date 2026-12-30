@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery | BranchArc</title>
+<meta name="description" content="Concept visualisations and plans by BranchArc.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main>
+<section class="page-head"><p class="eyebrow">Gallery</p><h1>Views and plans</h1><p>Concept visualisations, not photographs of built work.</p></section><section style="padding-top:0"><div class="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="views" aria-pressed="false">3D views</button><button type="button" data-f="plans" aria-pressed="false">Plans</button></div><div class="gallery"><button type="button" data-kind="views"><img src="assets/img/shade-1.jpg" alt="Courtyard of Shade: overview" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/shade-2.jpg" alt="Courtyard of Shade: path view" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/shade-3.jpg" alt="Courtyard of Shade: water and seating" loading="lazy"></button><button type="button" data-kind="plans"><img src="assets/img/shade-plan.svg" alt="Courtyard of Shade: concept plan" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/coast-1.jpg" alt="Coastal Garden: overview" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/coast-2.jpg" alt="Coastal Garden: path view" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/coast-3.jpg" alt="Coastal Garden: water and seating" loading="lazy"></button><button type="button" data-kind="plans"><img src="assets/img/coast-plan.svg" alt="Coastal Garden: concept plan" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/terrace-1.jpg" alt="Terraced Hill Garden: overview" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/terrace-2.jpg" alt="Terraced Hill Garden: path view" loading="lazy"></button><button type="button" data-kind="views"><img src="assets/img/terrace-3.jpg" alt="Terraced Hill Garden: water and seating" loading="lazy"></button><button type="button" data-kind="plans"><img src="assets/img/terrace-plan.svg" alt="Terraced Hill Garden: concept plan" loading="lazy"></button></div></section><dialog><img alt=""><form method="dialog"><button class="btn">Close</button></form></dialog>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+const dlg = document.querySelector('dialog'), big = dlg.querySelector('img');
+document.querySelector('.gallery').addEventListener('click', e => {
+  const img = e.target.closest('button')?.querySelector('img');
+  if (img) { big.src = img.src; big.alt = img.alt; dlg.showModal(); }
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+document.querySelector('.filters').addEventListener('click', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b === e.target));
+  document.querySelectorAll('[data-kind]').forEach(b => b.hidden = f !== 'all' && b.dataset.kind !== f);
+});
+</script>
+</body>
+</html>

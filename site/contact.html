@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | BranchArc</title>
+<meta name="description" content="Contact BranchArc about your landscape project.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main>
+<section class="page-head"><p class="eyebrow">Contact</p><h1>Tell us about your site.</h1></section>
+<section class="two" style="padding-top:0"><form id="enquiry"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Site location<input name="location"></label><label>Project type<select name="type"><option>Residence</option><option>Hospitality</option><option>Commercial or mixed-use</option><option>Public space</option><option>Other</option></select></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn">Send enquiry</button><p id="status" role="status"></p></form>
+<div><h3>What helps us</h3><p>Site area, a plan or survey if you have one, a few photos and your timeline.</p><p id="direct" style="margin-top:1.5rem"></p></div></section>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+const {email, whatsapp} = window.CONTACT, status = document.getElementById('status');
+const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; a.className = 'btn ghost'; document.getElementById('direct').append(a, ' '); };
+if (email) link('mailto:' + email, email);
+if (whatsapp) link('https://wa.me/' + whatsapp, 'WhatsApp us');
+document.getElementById('enquiry').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!email) { status.textContent = 'Online enquiries are not switched on yet.'; return; }
+  const d = new FormData(e.target);
+  const body = [...d].map(([k, v]) => k + ': ' + v).join('\n');
+  location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Project enquiry from ' + d.get('name')) + '&body=' + encodeURIComponent(body);
+  status.textContent = 'Your email app should open with the message ready to send.';
+});
+</script>
+</body>
+</html>
